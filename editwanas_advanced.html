@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>editwanas - دورات المونتاج الاحترافية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #fa1515;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #fa1515;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="65" font-size="80" font-weight="bold" text-anchor="middle" fill="%23fa1515">E</text></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c0c0c0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #fa1515;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 60px 20px;
+            border-bottom: 1px solid #fa1515;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .hero-content h1 .highlight {
+            color: #fa1515;
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            color: #c0c0c0;
+            margin-bottom: 30px;
+        }
+
+        /* Video Container */
+        .video-container {
+            background: rgba(250, 21, 21, 0.1);
+            border: 2px solid #fa1515;
+            border-radius: 15px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+        }
+
+        /* Offer Card */
+        .offer-section {
+            margin-top: 40px;
+            background: rgba(250, 21, 21, 0.05);
+            border: 2px solid #fa1515;
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .offer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .offer-title {
+            font-size: 2.5em;
+            color: #ffffff;
+        }
+
+        .timer-box {
+            background: #fa1515;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .timer {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-unit span:last-child {
+            font-size: 0.7em;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        /* Pricing Boxes */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #c0c0c0;
+            border-radius: 15px;
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .price-card:hover {
+            border-color: #fa1515;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(250, 21, 21, 0.2);
+        }
+
+        .price-card.featured {
+            border-color: #fa1515;
+            background: rgba(250, 21, 21, 0.1);
+            transform: scale(1.05);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: #fa1515;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        .price-card h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .course-desc {
+            color: #c0c0c0;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .price-display {
+            margin: 30px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 2.5em;
+            color: #fa1515;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .discount-badge {
+            background: #fa1515;
+            color: white;
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #c0c0c0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #fa1515;
+            font-weight: 700;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .benefits-highlight {
+            background: rgba(250, 21, 21, 0.15);
+            border-right: 3px solid #fa1515;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .benefits-highlight strong {
+            color: #fa1515;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: #fa1515;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #d41010;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(250, 21, 21, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* FOMO Section */
+        .fomo-section {
+            background: rgba(250, 21, 21, 0.1);
+            border: 2px solid #fa1515;
+            border-radius: 15px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .fomo-title {
+            font-size: 2.5em;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .fomo-text {
+            font-size: 1.3em;
+            color: #c0c0c0;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .fomo-highlight {
+            color: #fa1515;
+            font-weight: 700;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .section-title {
+            font-size: 2.8em;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 60px;
+        }
+
+        .section-title .highlight {
+            color: #fa1515;
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #c0c0c0;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .testimonial:hover {
+            border-color: #fa1515;
+            box-shadow: 0 10px 30px rgba(250, 21, 21, 0.2);
+        }
+
+        .rating {
+            color: #fa1515;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: #c0c0c0;
+            margin-bottom: 20px;
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fa1515 0%, #c0c0c0 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            font-size: 1.2em;
+        }
+
+        .author-info h4 {
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        /* Stats */
+        .stats-section {
+            background: rgba(250, 21, 21, 0.05);
+            border: 2px solid #fa1515;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin: 80px 0;
+            border-radius: 15px;
+        }
+
+        .stat {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #fa1515;
+            font-weight: 700;
+            margin-bottom: 10px;
+            min-height: 1.2em;
+        }
+
+        .stat-label {
+            color: #c0c0c0;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            border-top: 2px solid #fa1515;
+            padding: 40px 20px;
+            text-align: center;
+            color: #c0c0c0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2em;
+            }
+
+            .video-placeholder {
+                height: 250px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+
+            .timer {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .price-card {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .testimonial {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .stat-number {
+            animation: countUp 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="50" y="70" font-size="85" font-weight="bold" text-anchor="middle" fill="#fa1515" font-family="Arial">E</text>
+            </svg>
+            editwanas
+        </div>
+        <ul class="nav-links">
+            <li><a href="#courses">الدورات</a></li>
+            <li><a href="#testimonials">آراء الطلاب</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1>تعلم المونتاج <span class="highlight">الاحترافي</span> من هاتفك</h1>
+            <p>صناعة محتوى يجذب الملايين باستخدام الهاتف والذكاء الاصطناعي</p>
+            
+            <div class="offer-section">
+                <div class="offer-header">
+                    <h2 class="offer-title">🎓 دورة المونتاج المبسطة</h2>
+                    <div class="timer-box">
+                        <div>⏰ العرض ينتهي في:</div>
+                        <div class="timer">
+                            <div class="timer-unit">
+                                <div id="hours">24</div>
+                                <span>ساعة</span>
+                            </div>
+                            <div style="color: white; opacity: 0.8;">:</div>
+                            <div class="timer-unit">
+                                <div id="minutes">00</div>
+                                <span>دقيقة</span>
+                            </div>
+                            <div style="color: white; opacity: 0.8;">:</div>
+                            <div class="timer-unit">
+                                <div id="seconds">00</div>
+                                <span>ثانية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-display">
+                    <div class="old-price">السعر الأصلي: $69</div>
+                    <div class="new-price">$17 فقط</div>
+                    <div class="discount-badge">خصم 75% محدود الوقت</div>
+                </div>
+
+                <div class="benefits-highlight">
+                    <strong>📱 تعلم المونتاج الكامل في أقل من 3 ساعات من الهاتف فقط</strong>
+                    <p style="margin-top: 10px; font-size: 0.95em;">+ استخدام الذكاء الاصطناعي البسيط لتوليد الصور والفيديوهات</p>
+                </div>
+
+                <button class="btn" onclick="goToCheckout('basic', 'https://your-checkout-link-basic.com')">🛒 اشترِ الآن - $17</button>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <div class="video-placeholder">
+                🎬 فيديو ترحيبي
+            </div>
+            <p style="text-align: center; color: #c0c0c0; margin-top: 15px; font-size: 0.9em;">استبدل هذا بفيديو ترحيبي أو تعريفي عن الدورة</p>
+        </div>
+    </div>
+</section>
+
+<!-- Main Offer Section -->
+<section class="pricing-grid" style="max-width: 1400px; margin: 80px auto; padding: 0 20px;">
+    <!-- Basic Offer -->
+    <div class="price-card">
+        <h3>🎯 دورة مبسطة</h3>
+        <p class="course-desc">أساسيات المونتاج من الهاتف</p>
+        
+        <div class="price-display">
+            <div class="old-price">$69</div>
+            <div class="new-price">$17</div>
+            <div class="discount-badge">خصم 75%</div>
+        </div>
+
+        <ul class="features-list">
+            <li>شرح كامل للمونتاج الأساسي</li>
+            <li>تقنيات سريعة وفعالة</li>
+            <li>أدوات الذكاء الاصطناعي البسيطة</li>
+            <li>دروس عملية مباشرة</li>
+        </ul>
+
+        <button class="btn" onclick="goToCheckout('basic', 'https://your-checkout-link-basic.com')">ابدأ الآن</button>
+    </div>
+
+    <!-- Advanced Offer -->
+    <div class="price-card featured">
+        <div class="featured-badge">⭐ الأفضل</div>
+        <h3>👑 مجتمع المونتاج الاحترافي</h3>
+        <p class="course-desc">مجتمع حصري + 4 دورات إضافية مجانية</p>
+        
+        <div class="price-display">
+            <div class="old-price">$150</div>
+            <div class="new-price">$97</div>
+            <div class="discount-badge">خصم 35%</div>
+        </div>
+
+        <div class="benefits-highlight">
+            <strong>✨ شامل:</strong>
+            <ul style="margin-top: 10px; text-align: right; list-style: none;">
+                <li>✓ دورة المونتاج المتقدمة</li>
+                <li>✓ دورة التصوير الاحترافية</li>
+                <li>✓ دورة كتابة السكريبتات</li>
+                <li>✓ دورة التصميم على Canva</li>
+                <li>✓ مجتمع حصري 500+ عضو</li>
+                <li>✓ دعم يومي مباشر</li>
+                <li>✓ مكالمات مباشرة أسبوعية</li>
+            </ul>
+        </div>
+
+        <button class="btn" onclick="goToCheckout('advanced', 'https://your-checkout-link-advanced.com')">انضم الآن</button>
+    </div>
+</section>
+
+<!-- FOMO Section -->
+<section class="fomo-section" style="max-width: 1400px; margin: 80px auto; padding: 60px 40px;">
+    <h2 class="fomo-title">⏰ لا تفوت هذه الفرصة!</h2>
+    <p class="fomo-text">
+        <span class="fomo-highlight">1500+ طالب</span> انضموا بالفعل وحققوا نتائج رائعة.
+        الأماكن محدودة و<span class="fomo-highlight">الخصم ينتهي في 24 ساعة فقط</span>.
+        بعدها السعر سيرتفع لـ <span class="fomo-highlight">$150</span> و <span class="fomo-highlight">$197</span>
+    </p>
+    <p style="color: #fa1515; font-size: 1.2em; font-weight: 700;">
+        اشترِ الآن قبل فوات الأوان! 🚀
+    </p>
+</section>
+
+<!-- Stats -->
+<section class="stats-section" style="max-width: 1400px; margin: 80px auto;">
+    <div class="stat">
+        <div class="stat-number" data-target="1500">0</div>
+        <div class="stat-label">طالب منضم</div>
+    </div>
+    <div class="stat">
+        <div class="stat-number" data-target="4.9">0</div>
+        <div class="stat-label">تقييم من الطلاب</div>
+    </div>
+    <div class="stat">
+        <div class="stat-number" data-target="2">0</div>
+        <div class="stat-label">أسبوع متوسط استرجاع</div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials">
+    <h2 class="section-title">آراء <span class="highlight">طلابنا</span></h2>
+    
+    <div class="testimonials-grid">
+        <div class="testimonial">
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">
+                "بدأت من الصفر وبعد أسبوع حققت أول دخل من المونتاج. الشرح جداً واضح وسهل الفهم!"
+            </p>
+            <div class="testimonial-author">
+                <div class="author-avatar">م</div>
+                <div class="author-info">
+                    <h4>محمد علي</h4>
+                    <p>مونتاج من الهاتف</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">
+                "الدعم في المجتمع ممتاز والمدرب يرد على الأسئلة بسرعة. استحق كل فلس!"
+            </p>
+            <div class="testimonial-author">
+                <div class="author-avatar">ف</div>
+                <div class="author-info">
+                    <h4>فاطمة حسن</h4>
+                    <p>محتوى ديجيتال</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text">
+                "الآن أقدر أعمل فيديوهات احترافية بـ 5 دقايق فقط. تغيرت حياتي تماماً!"
+            </p>
+            <div class="testimonial-author">
+                <div class="author-avatar">أ</div>
+                <div class="author-info">
+                    <h4>أحمد سالم</h4>
+                    <p>صانع محتوى</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <p style="margin-bottom: 15px;">© 2025 editwanas - جميع الحقوق محفوظة</p>
+    <p style="color: #fa1515; font-weight: 700;">
+        📞 تواصل معنا | 📧 البريد الإلكتروني | 💬 WhatsApp
+    </p>
+</footer>
+
+<script>
+    // Timer Script
+    function startTimer() {
+        const countdownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+        
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.querySelector('.timer-box').innerHTML = '<div>⏰ انتهى الخصم!</div><p>السعر الآن $150 و $197</p>';
+            }
+        }, 1000);
+    }
+
+    // Animated Counter for Stats
+    function animateCounter() {
+        const counters = document.querySelectorAll('.stat-number');
+        
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    const isDecimal = entry.target.getAttribute('data-target').includes('.');
+                    
+                    animateValue(entry.target, 0, target, 1500, isDecimal);
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => observer.observe(counter));
+    }
+
+    function animateValue(element, start, end, duration, isDecimal = false) {
+        let startTimestamp = null;
+        
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const value = Math.floor(progress * (end - start) + start);
+            
+            if (isDecimal) {
+                element.textContent = (progress * (end - start) + start).toFixed(1);
+            } else {
+                element.textContent = value + (element.getAttribute('data-target').includes('+') ? '+' : '');
+            }
+            
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                element.textContent = end + (element.getAttribute('data-target').includes('+') ? '+' : '');
+            }
+        };
+        
+        requestAnimationFrame(step);
+    }
+
+    // Checkout Redirect
+    function goToCheckout(type, checkoutLink) {
+        window.location.href = checkoutLink;
+    }
+
+    // Start everything on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        startTimer();
+        animateCounter();
+    });
+</script>
+
+</body>
+</html>
